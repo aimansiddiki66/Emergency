@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Shelter Allocation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">C PROJECT → WEB VERSION</p>
+      <h1>Emergency Shelter Allocation System</h1>
+      <p>Manage emergency groups and compare Greedy vs Dynamic Programming allocation.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <div class="stat"><span id="groupCount">0</span><small>Total Groups</small></div>
+      <div class="stat"><span id="totalPeople">0</span><small>Total People</small></div>
+      <div class="stat"><span id="highestPriority">0</span><small>Highest Priority</small></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Add Emergency Group</h2>
+        <form id="groupForm">
+          <label>Group ID<input id="id" type="number" min="1" required></label>
+          <label>Group Name<input id="name" type="text" maxlength="49" required></label>
+          <label>Number of People<input id="people" type="number" min="1" required></label>
+          <label>Priority Score <span>(1–100)</span><input id="priority" type="number" min="1" max="100" required></label>
+          <button type="submit">Add Group</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Search Group</h2>
+        <div class="inline">
+          <input id="searchId" type="number" min="1" placeholder="Enter Group ID">
+          <button id="linearBtn">Linear Search</button>
+          <button id="binaryBtn" class="secondary">Binary Search</button>
+        </div>
+        <div id="searchResult" class="result">Search result will appear here.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Emergency Groups</h2>
+        <button id="sortBtn" class="secondary">Sort by Priority</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Group Name</th><th>People</th><th>Priority</th></tr></thead>
+          <tbody id="groupTable"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="muted">No emergency groups available.</p>
+    </section>
+
+    <section class="card">
+      <h2>Shelter Allocation</h2>
+      <div class="capacity-row">
+        <label>Shelter Capacity
+          <input id="capacity" type="number" min="1" max="500" placeholder="e.g. 50">
+        </label>
+        <button id="greedyBtn">Quick Allocation (Greedy)</button>
+        <button id="dpBtn">Optimal Allocation (DP)</button>
+        <button id="compareBtn" class="secondary">Compare Algorithms</button>
+      </div>
+      <div id="allocationResult" class="allocation"></div>
+    </section>
+  </main>
+
+  <footer>Emergency Shelter Allocation System • Web Interface</footer>
+  <script src="script.js"></script>
+</body>
+</html>
